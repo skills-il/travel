@@ -65,7 +65,14 @@ def assess(distance_km, event, delay_hours, notice_days, domestic,
            denied_boarding_reason=None, security_carveback=False,
            refused_alternative_protected_reason=False):
     notes = []
+    if exemption:  # accept common spellings, so that a typing variant is not read as another ground
+        exemption = exemption.strip().lower().replace("-", "_").replace(" ", "_")
+        if "iron" in exemption and "sword" in exemption or "חרבות" in exemption:
+            exemption = "iron_swords"
+        elif "שבת" in exemption or "shabat" in exemption or "sabbath" in exemption:
+            exemption = "shabbat"
     undetermined = False
+    removed_by_6c = False  # money removed by notice or by a close enough alternative
     if ticket_type in ("free", "non_public"):
         notes.append(
             "Section 2(b)(2): a ticket received free of charge, or bought at a special fare "
@@ -112,45 +119,27 @@ def assess(distance_km, event, delay_hours, notice_days, domestic,
                 f"{'domestic' if domestic else 'international'} threshold; treated as a cancellation."
             )
         else:
-            notes.append(
-                f"Delay under the {threshold}h threshold: assistance only, no monetary compensation."
-            )
+            if delay_hours is None or delay_hours < 2:
+                owed = "section 7 starts at 2 hours, so nothing is owed for the delay itself"
+            elif delay_hours < 5:
+                owed = "food, drink and communication are owed (section 7(a)), but no monetary compensation"
+            else:
+                owed = ("food, drink and communication are owed, and the passenger's choice of a refund or an "
+                        "alternative flight (section 7(b)), but no monetary compensation")
+            notes.append(f"Delay under the {threshold}h threshold: {owed}.")
+            if not domestic:
+                notes.append(
+                    "If this delay made the passenger miss an onward flight on the SAME booking: several small claims courts "
+                    "treated the missed flight as a cancelled flight and awarded the full band amount. These rulings bind no "
+                    "other court. No amount is stated as owed, but say that the full amount can be claimed and is not certain.")
     elif event == "cancellation":
         if notice_days is not None and notice_days < CANCELLATION_NOTICE_DAYS:
             eligible = True
             notes.append(f"Cancellation with {notice_days} days notice (under 14): monetary compensation applies if no qualifying alternative was offered.")
-            # Section 6(c)(2)-(3): an OFFERED alternative close enough to the original
-            # removes the money, whether or not the passenger took it (section 6(d)
-            # excepts a refusal on companion, security, religious or medical grounds).
-            # Either timing flag implies an alternative was offered.
-            offered = (alternative_offered or alternative_accepted
-                       or alternative_departure_early_hours is not None
-                       or alternative_arrival_delay_hours is not None)
-            if offered and refused_alternative_protected_reason:
-                notes.append(
-                    "Section 6(d): the passenger refused the alternative because it was not offered to a "
-                    "named companion, or on security, religious or medical grounds, so the section 6(c) "
-                    "no-compensation carve-out does NOT apply.")
-            elif offered and alternative_departure_early_hours is not None and alternative_arrival_delay_hours is not None:
-                if notice_days >= 7:
-                    max_early, max_late = 2, 4
-                else:
-                    max_early, max_late = 1, 2
-                if alternative_departure_early_hours <= max_early and alternative_arrival_delay_hours <= max_late:
-                    eligible = False
-                    notes.append(
-                        f"Section 6(c): with {notice_days} days notice, an alternative departing no more than "
-                        f"{max_early}h early and landing no more than {max_late}h late removes the monetary "
-                        "compensation (assistance and the refund-or-alternative choice still stand). This does "
-                        "not apply if the passenger refused it on companion, security, religious or medical grounds (section 6(d)).")
-            elif offered:
-                undetermined = True
-                notes.append(
-                    "An alternative was offered but its departure AND arrival timing were not both given, so "
-                    "the section 6(c) carve-out cannot be decided. No amount is stated: pass "
-                    "--alternative-departure-early-hours and --alternative-arrival-delay-hours.")
         else:
-            notes.append("Cancellation with 14+ days notice: generally no monetary compensation.")
+            removed_by_6c = True
+            notes.append("Cancellation with 14+ days notice: no monetary compensation (section 6(c)(1)). Assistance and "
+                         "the refund-or-alternative choice still stand.")
     elif event == "denied_boarding":
         # Section 5(d): section 5 does not apply where boarding was refused for security,
         # the passenger's health, flight safety, or inadequate travel documents. Section 5(e)
@@ -188,25 +177,28 @@ def assess(distance_km, event, delay_hours, notice_days, domestic,
             notes.append(
                 "Early departure of more than %gh with short notice: monetary compensation applies."
                 % early_threshold)
+        elif delay_hours is not None and delay_hours > 5 and short_notice:
+            notes.append("Early departure of more than 5 and up to 8 hours with under 14 days notice: a refund or an "
+                         "alternative flight, at the passenger's choice, but no monetary compensation (section 8(a)).")
         else:
-            notes.append(
-                "Early departure of %gh or less: refund/alternative only, no monetary "
-                "compensation. Note an early departure of more than 5 and up to 8 hours "
-                "still entitles the passenger to a refund or an alternative flight."
-                % early_threshold)
+            notes.append("Section 8 gives nothing here: it needs a flight moved more than 5 hours earlier AND under 14 "
+                         "days notice.")
     elif event == "downgrade":
-        notes.append("Downgrade: compensation is a percentage of the ticket price per the law's Second Schedule. See references/compensation-table.md for the exact percentages by class transition.")
-        notes.append(
-            "Downgrade is a percentage of the ticket price the passenger PAID, so it cannot "
-            "be computed from distance alone. On a package tour or charter with no separable "
-            "ticket price, use the Third Schedule deemed prices in "
-            "references/compensation-table.md.")
-        notes.append(
-            "Section 9(b) (downgrade) is one of the heads listed in section 11, so exemplary damages of "
-            "up to %d NIS per passenger can be claimed on a downgrade too."
-            % EXEMPLARY_DAMAGES_MAX_2026)
+        if domestic:
+            notes.append(
+                "Domestic downgrade: section 18 gives domestic money only under the domestic regulations, which set "
+                "route amounts and no downgrade percentage. Do not apply the Second Schedule. State no amount.")
+        if not domestic:
+            notes.append(
+                "Downgrade: compensation is a percentage of the ticket price the passenger PAID, per the law's Second "
+                "Schedule, so it cannot be computed from distance alone. See references/compensation-table.md for the "
+                "percentages by class transition, and for the Third Schedule deemed prices of a package-tour ticket.")
+            notes.append(
+                "Section 9(b) (downgrade) is one of the heads listed in section 11, so exemplary damages of "
+                "up to %d NIS per passenger can be claimed on a downgrade too."
+                % EXEMPLARY_DAMAGES_MAX_2026)
         return {
-            "eligible_for_money": False,
+            "eligible_for_money": None,
             "amount_nis": None,
             "passengers": passengers,
             "total_for_all_passengers_nis": None,
@@ -216,6 +208,127 @@ def assess(distance_km, event, delay_hours, notice_days, domestic,
             "limitation_years": LIMITATION_YEARS,
         }
 
+    # Section 6(c). Section 1 defines an international delay of 8h+ as a cancelled flight, so 6(c) governs it too.
+    # Regulation 1 of the 2013 domestic regulations does the same for 3h+, and section 18 applies the law to it.
+    # An OFFERED alternative close enough to the original removes the money whether or not it was taken; section 6(d)
+    # excepts a refusal on companion, security, religious or medical grounds.
+    if event in ("delay", "cancellation") and eligible:
+        if notice_days is None:
+            notice_days = 0
+            notes.append("Notice of the new time not stated: treated as under 7 days, because the airline must prove "
+                         "notice (section 6(g)). With 14 or more days notice no money is owed.")
+        early, late = alternative_departure_early_hours, alternative_arrival_delay_hours
+        # Either timing flag implies an alternative was offered.
+        offered = alternative_offered or alternative_accepted or early is not None or late is not None
+        max_early, max_late = (2, 4) if notice_days >= 7 else (1, 2)
+        if notice_days >= CANCELLATION_NOTICE_DAYS:
+            eligible = False
+            removed_by_6c = True
+            notes.append("New time announced 14 or more days ahead: no monetary compensation (section 6(c)(1)). "
+                         "Assistance and the refund-or-alternative choice still stand.")
+        elif offered and refused_alternative_protected_reason:
+            notes.append(
+                "Section 6(d): the passenger refused the alternative because it was not offered to a named companion, or "
+                "on security, religious or medical grounds, so the section 6(c) limits do NOT remove the money.")
+        elif offered:
+            if (early is not None and early > max_early) or (late is not None and late > max_late):
+                notes.append(
+                    f"The alternative is outside the section 6(c) limits for this notice (leaves at most {max_early}h "
+                    f"early AND lands at most {max_late}h late), so section 6(c) does not remove the money.")
+            elif early is not None and late is not None:
+                eligible = False
+                removed_by_6c = True
+                notes.append(
+                    f"Section 6(c): with {notice_days} days notice, an alternative departing no more than {max_early}h "
+                    f"early and landing no more than {max_late}h late removes the monetary compensation. Assistance and "
+                    "the refund-or-alternative choice still stand. This does not apply if the passenger refused it on "
+                    "companion, security, religious or medical grounds (section 6(d)).")
+            else:
+                undetermined = True
+                notes.append(
+                    "An alternative was offered but its departure AND arrival timing were not both given, so section "
+                    "6(c) cannot be decided. No amount is stated: pass --alternative-departure-early-hours and "
+                    "--alternative-arrival-delay-hours.")
+
+    if domestic and (removed_by_6c or undetermined) and event in ("cancellation", "delay"):
+        notes.append(
+            "Domestic flight: applying the section 6(c) rules (14 days notice, close alternative) is a reading, not a "
+            "settled rule. Section 18 leaves domestic money to the 2013 regulations, which do not mention these limits. "
+            "Tell the passenger so, and that they may still claim the domestic amount.")
+    if removed_by_6c and refused_alternative_protected_reason and notice_days is not None and (
+            notice_days >= CANCELLATION_NOTICE_DAYS):
+        notes.append(
+            "Unsettled: the passenger refused the alternative for a section 6(d) reason. On its wording section 6(d) switches "
+            "off all of section 6(c), including the 14-day rule, and Kol Zchut gives full compensation for notice of about two "
+            "weeks. The airline may say it concerns only the alternative. 0 is shown, but say that the full amount can be "
+            "claimed and is not certain.")
+    if removed_by_6c and alternative_accepted and alternative_arrival_delay_hours == 0:
+        notes.append("The alternative landed at the ticketed time: if the passenger was told of the transfer to it, section "
+                     "2(b)(1) removes ALL benefits, including assistance and the refund choice.")
+    if domestic and event == "delay" and (eligible or removed_by_6c):
+        notes.append("Because a domestic delay of 3h+ counts as a cancelled flight, the refund-or-alternative choice and "
+                     "the full assistance list start there at 3 hours (a reading, not a settled rule).")
+    if event == "cancellation" and eligible and not (alternative_departure_early_hours or 0) > 0 and (
+            alternative_offered or alternative_accepted or alternative_departure_early_hours is not None
+            or alternative_arrival_delay_hours is not None):
+        notes.append(
+            "Risk to state next to the amount: if the replacement left less than 8 hours after the original time, the "
+            "airline may argue the flight was not cancelled. A June 2026 district court ruling reportedly accepted this "
+            "and awarded nothing. Unsettled. Even then, a replacement 5 to under 8 hours later leaves food, communication "
+            "and the refund-or-alternative choice (section 7(b)).")
+
+    if eligible and not undetermined and alternative_accepted:
+        late = alternative_arrival_delay_hours
+        if late is None:
+            undetermined = True
+            notes.append("The passenger accepted an alternative but its arrival time was not given. No amount is "
+                         "stated: pass --alternative-arrival-delay-hours.")
+        elif late == 0:
+            undetermined = True
+            if event == "early_departure":
+                notes.append("The flight was moved earlier and the replacement landed at the ticketed time. Section "
+                             "2(b)(1) may remove all benefits if the passenger was told of a transfer to another "
+                             "flight. No amount is stated. Check what the airline announced and both flights' times.")
+            else:
+                notes.append("The alternative landed at the ticketed time. Section 2(b)(1) removes all benefits from a "
+                             "passenger who was told of the transfer to it. No amount is stated: check that the "
+                             "passenger was told, and the actual arrival time.")
+        elif late < 0 and event == "early_departure":
+            notes.append("Landed earlier than ticketed: section 2(b)(1) speaks of arrival at the ticketed time, so the "
+                         "full amount is shown. This is a reading of the text, not a binding ruling.")
+        elif late < 0:
+            notes.append("Landed EARLIER than ticketed: unsettled. The passenger can ask for the full amount, because the "
+                         "law allows the 50% reduction for a late landing. The airline may argue that section 2(b)(1) "
+                         "leaves nothing, but that section speaks of arrival at the ticketed time. State this next to "
+                         "the amount.")
+
+    if eligible and exemption == "iron_swords" and event != "denied_boarding":
+        undetermined = True
+        notes.append(
+            "Iron Swords (Amendment No. 2): no monetary compensation for a cancelled or brought-forward flight with a "
+            "ticketed date in 07.10-30.11.2023, 12-18.04.2024, 03-08.08.2024 or 01-05.10.2024, nor in "
+            "01.12.2023-29.02.2024 if the airline proves at least 3 days notice. No amount is stated: check the "
+            "ticketed date. Outside these windows this exemption does not apply.")
+
+    if eligible and event in ("cancellation", "delay", "early_departure"):
+        notes.append("If the state had closed the airspace on the flight date, the airline will probably prove extraordinary "
+                     "circumstances (section 6(e)(1)) and the monetary compensation is unlikely. Check the date first.")
+    if not domestic and not eligible and event in ("delay", "cancellation"):
+        notes.append("No Israeli money is not the end of the check: a flight from the EU or the UK, or to it on an EU or UK "
+                     "airline, may be covered by EU261 or the UK rules (3-hour arrival delay), and so may a flight to the EU on a UK "
+                     "airline. See SKILL.md Step 6.5.")
+    other_benefit = (event == "cancellation"
+                     or event == "delay" and delay_hours is not None and delay_hours >= 2
+                     or event == "early_departure" and delay_hours is not None and delay_hours > 5
+                     and (notice_days is None or notice_days < CANCELLATION_NOTICE_DAYS))
+    if eligible or other_benefit:
+        notes.append(
+            "Separately, section 11 lets the court award exemplary damages of up to %d NIS (2026 indexed) per passenger, "
+            "with no proof of harm, where the airline KNOWINGLY withheld a benefit it owed: the money, food or a hotel, or "
+            "the refund-or-alternative choice (for that choice alone, the Supreme Court keeps it for especially serious "
+            "conduct). This can apply even when the fixed amount is 0. It is a ceiling at the "
+            "court's discretion, not an expected award: claim it as a separate line and never add it to the amount owed."
+            % EXEMPLARY_DAMAGES_MAX_2026)
     amount = base if eligible else 0
     if undetermined:
         return {
@@ -228,32 +341,31 @@ def assess(distance_km, event, delay_hours, notice_days, domestic,
             "notes": notes,
             "limitation_years": LIMITATION_YEARS,
         }
-    if domestic and event == "cancellation" and eligible:
-        notes.append(
-            "Domestic cancellation: section 18 applies the law 'with the necessary changes', but the "
-            "domestic money comes from the 2013 regulations; applying the section 6(c) carve-outs to a "
-            "domestic flight is plausible but not verified against those regulations.")
-
     # 50% reduction for an accepted alternative arriving within the window.
-    if eligible and alternative_accepted and band.get("alt_window_hours") is None:
+    if eligible and alternative_accepted and event == "early_departure":
+        notes.append("Early departure: section 8(b) has no 50% reduction, so the full amount is shown. The airline may "
+                     "argue for half under section 6(b), which covers cancelled flights.")
+    elif eligible and alternative_accepted and band.get("alt_window_hours") is None:
         notes.append(
             "You passed --alternative-accepted on a DOMESTIC flight. The 2/3/4-hour reduction "
             "windows are set by distance band and have no domestic equivalent in the "
             "regulations, so no reduction was applied here. Confirm against the domestic "
             "regulations before telling the passenger the full amount is safe.")
-    if eligible and alternative_accepted and band.get("alt_window_hours") is not None:
+    if eligible and alternative_accepted and event != "early_departure" and band.get("alt_window_hours") is not None:
         # Section 5(c) gives denied boarding wider windows than section 6(b) cancellation.
         if event == "denied_boarding" and refused_alternative_protected_reason:
-            window = -1  # s.5(c): no reduction in the circumstances of s.6(d)
+            window = None  # s.5(c): no reduction in the circumstances of s.6(d)
             notes.append("Section 5(c): no 50% reduction where the passenger refused an alternative for a section 6(d) reason.")
         elif event == "denied_boarding":
             window = band["denied_boarding_window_hours"]
         else:
             window = band["alt_window_hours"]
-        if alternative_arrival_delay_hours is not None and alternative_arrival_delay_hours <= window:
+        if window is None:
+            pass
+        elif alternative_arrival_delay_hours is not None and alternative_arrival_delay_hours <= window:
             amount = round(base / 2)
             notes.append(
-                f"Accepted alternative arrived within {window}h of original: airline may pay half ({amount} NIS)."
+                f"Accepted alternative landed no more than {window}h late: airline may pay half ({amount} NIS)."
             )
         else:
             notes.append(
@@ -272,24 +384,19 @@ def assess(distance_km, event, delay_hours, notice_days, domestic,
             "section 6(e) puts the burden of proof on the carrier, and there are exactly "
             "three grounds, (1) extraordinary circumstances outside its control that it "
             "could not have prevented, (2) a protected strike or lockout, (3) avoiding "
-            "desecration of Shabbat or a holiday. Israeli case law reads ground (1) "
-            "narrowly, so a routine technical fault is usually not an exemption. Note "
+            "desecration of Shabbat or a holiday. Note "
             "ground (3) does not defeat an early-departure claim under section 8(b)(1), "
             "which cross-references only grounds (1) and (2). Treat the amount below as "
             "the claim to pursue unless the carrier actually proves its ground."
             % exemption
         )
-        notes.append(
-            "If the exemption is ultimately proven, the monetary compensation falls away "
-            "but assistance, the refund, and the alternative-flight choice are still owed."
-        )
-
-    notes.append(
-        "Separately, section 11 lets the court award exemplary damages of up to %d NIS "
-        "(2026 indexed) per passenger, with no proof of harm, for a KNOWING breach. "
-        "Claim it explicitly in the demand letter and the statement of claim; it is often "
-        "larger than the band amount itself." % EXEMPLARY_DAMAGES_MAX_2026
-    )
+        if event == "early_departure" and exemption == "shabbat":
+            notes.append("Even if proven, the Shabbat ground does not remove the money for an early departure.")
+        else:
+            notes.append(
+                "If the exemption is ultimately proven, the monetary compensation falls away "
+                "but assistance, the refund, and the alternative-flight choice are still owed."
+            )
 
     return {
         "eligible_for_money": eligible and amount > 0,
@@ -308,14 +415,14 @@ def main():
     p.add_argument("--distance-km", type=float)
     p.add_argument("--event", choices=EVENTS, default="delay")
     p.add_argument("--delay-hours", type=float, default=None,
-                   help="Hours of delay at departure (for delay/early_departure events)")
+                   help="Hours of delay at DEPARTURE, not at arrival (for delay/early_departure events)")
     p.add_argument("--notice-days", type=int, default=None,
-                   help="Days of advance notice (for cancellation and early departure)")
+                   help="Days of advance notice (for cancellation, long delay and early departure)")
     p.add_argument("--domestic", action="store_true",
                    help="Domestic Israeli flight (3h threshold AND the separate domestic amounts)")
     p.add_argument("--domestic-route", choices=tuple(DOMESTIC_ROUTES),
-                   default="other",
-                   help="Which domestic route category (sets the amount): "
+                   default=None,
+                   help="Which domestic route category (sets the amount; implies --domestic): "
                         "eilat=300, ein_yahav_rosh_pina=180, other=240 NIS (2026)")
     p.add_argument("--passengers", type=int, default=1,
                    help="Number of ticketed passengers; each has a separate claim")
@@ -335,7 +442,7 @@ def main():
     p.add_argument("--security-carveback", action="store_true",
                    help="Section 5(e): arrived 3h+ early, cooperated and was cleared, valid documents")
     p.add_argument("--exemption", default=None,
-                   help="Exemption reason if the airline claims one (e.g. extraordinary, iron_swords)")
+                   help="Exemption reason if the airline claims one (extraordinary, strike, shabbat, iron_swords)")
     p.add_argument("--ticket-type",
                    choices=("paid", "award", "free", "non_public", "unknown"),
                    default="unknown",
@@ -349,8 +456,17 @@ def main():
         print(json.dumps(demo, ensure_ascii=False, indent=2))
         return 0
 
+    if args.domestic_route is not None:
+        args.domestic = True  # a domestic route is a domestic flight: never pay it on the distance bands
+
     if args.distance_km is None and not args.domestic:
         p.error("--distance-km is required for an international flight (or use --example)")
+    if args.distance_km is not None and not (0 < args.distance_km <= 20038):
+        p.error("--distance-km must be above 0 and no more than half the Earth's circumference")
+    if args.notice_days is not None and args.notice_days < 0:
+        p.error("--notice-days cannot be negative")
+    if args.delay_hours is not None and not (0 <= args.delay_hours < float("inf")):
+        p.error("--delay-hours must be 0 or more")
     if args.passengers < 1:
         p.error("--passengers must be at least 1")
     if args.event in ("delay", "early_departure") and args.delay_hours is None:
@@ -362,7 +478,7 @@ def main():
     result = assess(
         args.distance_km, args.event, args.delay_hours, args.notice_days,
         args.domestic, args.alternative_accepted, args.alternative_arrival_delay_hours,
-        args.exemption, args.domestic_route, args.passengers, args.ticket_type,
+        args.exemption, args.domestic_route or "other", args.passengers, args.ticket_type,
         args.alternative_offered, args.alternative_departure_early_hours,
         args.denied_boarding_reason, args.security_carveback,
         args.refused_alternative_protected_reason,

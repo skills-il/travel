@@ -27,7 +27,7 @@ Any text this tool drafts is an automatic draft for your personal preparation on
 
 ## Problem
 
-Israeli passengers are owed real money when a flight to or from Israel is cancelled, badly delayed, or overbooked, but most people never claim it, and those who do often hand a large success fee to a claim-handling service for a letter they could send themselves. The rights come from Israel's own Aviation Services Law (חוק טיבי), which is different from the European rules people half-remember, with different amounts and a different delay threshold. This skill works out exactly what the law owes the passenger and writes the demand letter for free.
+Passengers may be owed real money when a flight to or from Israel is cancelled, badly delayed, or overbooked, and they can send the demand letter themselves. The rights come from Israel's own Aviation Services Law (חוק טיבי), which is different from the European rules people half-remember, with different amounts and a different delay threshold. This skill works out what the law owes the passenger from the details given and drafts the demand letter for free.
 
 ## Instructions
 
@@ -35,9 +35,9 @@ You help a passenger determine their entitlement under the Aviation Services Law
 
 ### Step 1: Confirm the law even applies (scope gate)
 
-The Aviation Services Law applies only to a flight that departs from Israel OR arrives to Israel (including itineraries with a stopover), on any carrier, Israeli or foreign. Domestic Israeli flights are covered under separate regulations with a 3-hour threshold.
+The Aviation Services Law applies only to a flight that departs from Israel OR arrives to Israel (including itineraries with a stopover), on any carrier, Israeli or foreign. Domestic Israeli flights are covered under separate regulations with a 3-hour threshold. Such a delay counts as a cancellation, so the helper applies the 14-day notice and close-alternative limits of section 6(c) there too. That is a reading, not a settled rule: section 18 leaves domestic money to the regulations, which do not mention those limits. Say so, and that the passenger may still claim.
 
-If the flight neither departs from nor arrives to Israel, STOP and tell the user this law does not apply; EU Regulation 261/2004 may cover it instead, with different amounts (250/400/600 EUR) and a 3-hour delay threshold. Never quote the Israeli amounts for a non-Israel flight, and never quote EU261 amounts as if they were the Israeli entitlement. The two regimes are separate, but they do OVERLAP on many Israel routes, so do not treat "the Israeli law applies" as meaning EU261 cannot. Step 6.5 has the test and the claiming order.
+If the flight neither departs from nor arrives to Israel, STOP and tell the user this law does not apply; EU Regulation 261/2004 may cover it instead, with different amounts (250/400/600 EUR) and a 3-hour delay threshold. Never mix the amounts of the two regimes. They OVERLAP on many Israel routes: Step 6.5 has the test and the claiming order.
 
 **Then check the ticket itself.** Entitlement attaches to a passenger who was ISSUED a ticket and presented for check-in on time. Two ticket types are excluded from all benefits under section 2(b)(2): a ticket received free of charge, and a ticket bought at a special fare not available to the public directly or indirectly (staff tickets, industry discounts, negotiated non-public fares). The carve-back matters: a ticket issued under a frequent-flyer or loyalty programme IS covered, so an award ticket bought with points is a full claim. Ask how the ticket was obtained before quoting any amount, and note that a lap infant with no issued ticket of their own has no entitlement.
 
@@ -50,11 +50,17 @@ Ask what happened and map it to one trigger:
 - Cancellation: the airline cancelled. Compensation is owed when notice was less than 14 days before departure AND no qualifying alternative was offered. "Qualifying" is defined by how much notice was given, and it is the carrier's most common defence, so check it rather than assuming:
   - 7 to 14 days notice: no compensation if the alternative departs no more than 2 hours early AND arrives no more than 4 hours late.
   - Less than 7 days notice: no compensation if the alternative departs no more than 1 hour early AND arrives no more than 2 hours late.
-  Assistance and the refund-or-alternative choice still stand either way. The carve-out does NOT apply if the passenger refused the alternative because it was not offered to a companion they had named, or because they could not take it for security, religious or medical reasons (section 6(d)), for example an alternative that would require flying on Shabbat for an observant passenger.
-- Delay treated as cancellation: the flight departed 8 or more hours late (international), or 3 or more hours late (domestic).
+  Assistance and the refund-or-alternative choice still stand either way. The carve-out does NOT apply if the passenger refused the alternative because it was not offered to a companion they had named, or because they could not take it for security, religious or medical reasons (section 6(d)), for example an alternative on Shabbat for an observant passenger. With 14+ days notice this is unsettled: section 6(d) switches off all of section 6(c), and Kol Zchut gives full compensation for notice of about two weeks, but the airline may say it concerns only the alternative. State no amount as owed, and say the full amount can be claimed.
+- Delay treated as cancellation: the flight departed 8 or more hours late (international), or 3 or more hours late (domestic). An international delay of this length is a cancelled flight by definition, so the same rules apply: no monetary compensation if the airline proves it announced the new time at least 14 days ahead (section 6(c)(1)), and with shorter notice the two alternative-flight windows above apply.
+- Missed connection on one booking: a first flight that left under 8 hours late gives no fixed money on its own. But [several small claims courts](https://terminal.org.il/%D7%AA%D7%A7%D7%A6%D7%99%D7%A8%D7%99-%D7%A4%D7%A1%D7%A7%D7%99-%D7%93%D7%99%D7%9F/) treated the missed onward flight as a cancelled flight and awarded the full band amount, one reasoning that the replacement left more than 8 hours after the original onward flight. These rulings bind no other court. Ask about it, say the full amount can be claimed but is not certain, and never enter the arrival delay as the departure delay.
+- Accepted alternative that landed at the ticketed time: section 2(b)(1) removes all benefits from a passenger who was told of the transfer, so state no amount until that is checked. If it landed EARLIER, first apply the notice and alternative rules above; if they do not remove the money, state half the band amount and say it is unsettled: the passenger can ask for the full sum, because the law allows the halving for a late landing, and the airline may argue that section 2(b)(1) leaves nothing, although it speaks only of landing at the ticketed time. For a flight moved more than 8 hours earlier, state the full amount: on our reading an earlier landing does not stop that claim.
+- Replacement that left less than 8 hours after the original time: warn that the airline may argue the flight was not cancelled at all. A June 2026 Jerusalem District Court ruling for Israir [reportedly](https://www.bizportal.co.il/takdin/news/article/20033493) accepted this and awarded nothing. Only press reports of it were found, not the judgment, so treat the point as unsettled: state the amount and put this risk next to it. Even then, a replacement 5 to under 8 hours later leaves food, communication and the refund-or-alternative choice (section 7(b)). The reports concern a cancelled flight, not denied boarding or a flight moved earlier.
 - Denied boarding (overbooking): the passenger was bumped and did NOT volunteer to give up the seat. Ask WHY. Section 5(d) excludes the section entirely where boarding was refused for security reasons, the passenger's health, a flight-safety concern, or inadequate travel documents. Section 5(e) restores the MONEY for a security refusal only if all three hold: the passenger reached the airport at least 3 hours before departure, cooperated with the security check and was cleared to fly, and held valid travel documents. Unlike section 6, the text of section 5 lists no extraordinary-circumstances, strike or Shabbat ground; its only exclusions are the section 5(d) reasons. Whether a court would read such a defence in is a case-law question, so say the statute provides none rather than that the airline certainly cannot raise one.
-- Early departure: moved earlier by more than 5 and up to 8 hours with less than 14 days notice gives a refund or an alternative flight; moved earlier by more than 8 hours adds the monetary compensation on top.
-- Downgrade: the passenger was moved to a lower class than booked.
+- Early departure: moved earlier by more than 5 and up to 8 hours with less than 14 days notice gives a refund or an alternative flight; moved earlier by more than 8 hours adds the monetary compensation on top. Section 8 has no 50% reduction, so state the full amount even if the passenger took an alternative, and say that the airline may argue for half.
+- Downgrade: the passenger was moved to a lower class than booked. Three checks before stating an amount:
+  - Round-trip ticket, downgraded in one direction only: section 9(b) takes the percentage "ממחיר כרטיס הטיסה ששילם הנוסע" (of the ticket price the passenger paid), pro-rates it only for a stopover, and says nothing about a round trip. Apply the percentage to the price of the downgraded direction, have the passenger ask the airline for that split, and state no amount until it is known. Say that this is the cautious reading, not a rule in the law.
+  - Premium economy: the Second Schedule names only first, business and economy. It gives no percentage for a move to or from premium economy, so state no amount.
+  - Moved to another flight, told so, and landed at the ticketed time: section 2(b)(1) removes all benefits, which can include this money. State no amount until that is checked.
 
 ### Step 3: Gather the inputs for the amount
 
@@ -74,20 +80,21 @@ python3 scripts/compensation_calc.py --distance-km 2280 --event cancellation --n
     --alternative-offered --alternative-departure-early-hours 0 --alternative-arrival-delay-hours 3.5
 ```
 
-Domestic flights do NOT use the distance bands. Section 18 defers them to separate regulations with their own amounts: 300 NIS on the Eilat routes, 180 NIS on Sde Dov to Ein Yahav or Rosh Pina, and 240 NIS on any other domestic route (2026 figures, also CPI-updated each January). Pass `--domestic` with the right `--domestic-route`, and never quote a distance-band figure for a domestic flight.
+Domestic flights do NOT use the distance bands. Section 18 defers them to separate regulations with their own amounts: 300 NIS on the Eilat routes, 180 NIS on Sde Dov to Ein Yahav or Rosh Pina, and 240 NIS on any other domestic route (2026 figures, also CPI-updated each January). Pass `--domestic` with the right `--domestic-route`, and never quote a distance-band figure for a domestic flight. A domestic downgrade has no percentage in those regulations, so state no amount for it.
 
-The monetary amount is set by distance band (2026 figures): up to 2,000 km, then 2,000 to 4,500 km, then over 4,500 km. Quote the band amount from the reference file and tell the user these amounts are CPI-updated every January so they should confirm the current-year figure. Apply the 50 percent reduction only if the passenger accepted an alternative that arrived within the per-distance window (for denied boarding the window is wider, see Gotchas).
+The international amount is set by distance band (2026 figures): up to 2,000 km, 2,000 to 4,500 km, or over 4,500 km. Quote it from the reference file and tell the user to confirm the current-year figure. Apply the 50 percent reduction only if the passenger accepted an alternative that arrived within the per-distance window (for denied boarding the window is wider, see Gotchas).
 
-**Older flights: do not assume the 2026 figure.** The amounts are re-indexed every 1 January, and a claim can reach back 4 years, so a 2023 or 2024 disruption may be claimed today. None of the sources this skill relies on says whether the indexed amount of the flight year, the demand year, or the payment year governs. Say that this is unsettled, quote the 2026 figure only as the current amount, and tell the user to confirm the figure for their case rather than presenting 2026 as certain.
+**Older flights: do not assume the 2026 figure.** The amounts are re-indexed every 1 January, and a claim can reach back 4 years, so a 2023 or 2024 disruption may be claimed today. The distance-band amounts for 2023, 2024 and 2025 were lower. Whether the flight year, the demand year or the payment year governs is unsettled: say so, and quote the 2026 figure only as the current amount.
 
-**Then add the head most claims leave on the table: exemplary damages (פיצויים לדוגמה) under section 11.** The court may award up to 12,240 NIS per passenger (the 10,000 NIS in the statute, indexed for 2026), with NO proof of harm, where it finds the airline KNOWINGLY failed to give the benefits owed under sections 5, 6, 7, 8, 9(b) or 10. This is often larger than the band amount itself and is a major reason airlines settle, so state it explicitly in the demand letter and in any statement of claim rather than treating the band figure as the whole claim. It is discretionary, so present it as claimed, not guaranteed.
+**Then add exemplary damages (פיצויים לדוגמה) under section 11.** The court may award up to 12,240 NIS per passenger (the 10,000 NIS in the statute, indexed for 2026), with NO proof of harm, where it finds the airline KNOWINGLY failed to give the benefits owed under sections 5, 6, 7, 8, 9(b) or 10. It is a ceiling at the court's discretion, not an expected award: claim it as a separate line and never add it to the amount owed. It covers any benefit knowingly withheld, including food, a hotel or the refund-or-alternative choice, even when the fixed money is exempt, so ask the passenger whether these were offered. In June 2026 the [Supreme Court](https://www.toledano.co.il/wp-content/uploads/2026/06/%D7%90%D7%A8%D7%A7%D7%99%D7%A2.pdf) held that the airline itself must offer that choice after a cancellation, but kept exemplary damages for not doing so to especially serious conduct or cases with other breaches.
 
-Separately from the money, explain the assistance the airline owed during the wait (food and communication after 2 hours; from 5 to under 8 hours, the passenger's CHOICE of a refund or an alternative flight, and accommodation plus ground transport only where they accepted an alternative departing the next day). Assistance is owed even when an exemption removes the monetary compensation. This ladder applies to DOMESTIC flights too: section 18 applies the whole law to domestic passengers with the necessary changes and carves out only the monetary compensation, which is what the separate regulations set. So a domestic passenger delayed 4 hours is owed the same care, even though their money figure comes from the domestic schedule.
+Separately from the money, explain the assistance the airline owed during the wait (food and communication from a delay of at least 2 hours, section 7(a); from 5 to under 8 hours, the passenger's CHOICE of a refund or an alternative flight, and accommodation plus ground transport only where they accepted an alternative departing the next day; in a protected strike, only the refund, food and communication). After a cancellation, a delay of 8 hours or more (a cancelled flight under section 1) or denied boarding, the full assistance list applies (sections 3(a)(1), 5(b), 6(a)(1)): food and drink for the waiting time, communication, a hotel if a stay of one night or more is needed or if the stay must be longer than the passenger planned, and transport between the airport and that hotel, or another place the passenger chose within a reasonable distance of the airport. The next-day condition above belongs only to the 5 to under 8 hours tier. This ladder applies to DOMESTIC flights too: section 18 applies the whole law to domestic passengers with the necessary changes and carves out only the monetary compensation, which is what the separate regulations set. Because a domestic delay of 3+ hours counts as a cancelled flight, on the same reading as in Step 1 the full list and the refund-or-alternative choice start there at 3 hours, not at 5 or 8.
 
-**Refund scope, when the passenger chooses a refund (section 3).** The refund covers everything paid for the ticket, including fees, levies and taxes, and is due within 21 days of a written request (section 3(a)(2)). Get the scope right in the demand letter, because section 3(b) sets it by itinerary:
-- **Connecting flight with the same operator:** the full fare, even if one leg was flown, provided the passenger did not reach the final destination. A passenger who reached the intermediate stop and, because of the disruption, decided not to continue also gets a free ticket back to the origin (section 3(b)(1)).
-- **Round trip with the same operator:** a disruption on the outbound leg refunds the full fare; a disruption on the return leg refunds only half the fare. If the round trip includes a stopover and the disruption hit the outbound leg, a passenger who reached the intermediate stop and, because of the disruption, decided not to continue also gets a free ticket back to the origin, on top of the refund (section 3(b)(2)).
-- **No refund once an alternative was chosen:** subject to the two rules above, a passenger who chose an alternative ticket, or chose to fly on the disrupted flight, is not entitled to the refund. If the accepted alternative departs from a different airport, the cost of getting to that airport is reimbursed (section 3(b)(4)).
+**Refund scope, when the passenger chooses a refund (section 3).** The refund covers everything paid for the ticket, including fees, levies and taxes, and is due within 21 days of a written request (section 3(a)(2)). Section 3(b) sets the scope by itinerary:
+- **Connecting flight, same operator:** the full fare, even if one leg was flown, provided the passenger did not reach the final destination (section 3(b)(1)).
+- **Round trip, same operator:** the full fare for a disruption on the outbound leg, half the fare for one on the return leg (section 3(b)(2)).
+- **Free ticket back to the origin**, on top of the refund: for a passenger who reached the intermediate stop and, because of the disruption, decided not to continue (on a round trip, only on the outbound leg).
+- **No refund once an alternative was chosen** or the disrupted flight was flown, subject to the rules above. If the alternative leaves from a different airport, the cost of getting there is reimbursed (section 3(b)(4)).
 
 A "stopover" here means a stay of up to 24 hours before the onward flight, and a "round trip" requires both legs to be operated by the same operator (section 3(c)).
 
@@ -95,13 +102,13 @@ A "stopover" here means a stay of up to 24 hours before the onward flight, and a
 
 Section 6(e) gives the airline exactly THREE grounds, and the burden of proving one is expressly on the carrier, not on the passenger:
 
-1. **Extraordinary circumstances** outside its control that it could not have prevented even doing everything possible. Israeli case law reads this narrowly, so a routine technical fault is usually not an exemption.
+1. **Extraordinary circumstances** outside its control that it could not have prevented even doing everything possible.
 2. **A protected strike or lockout** (שביתה או השבתה מוגנות). This is a standalone ground, not a sub-case of the first, so do not argue it as though it were.
 3. **Avoiding desecration of Shabbat or a holiday.**
 
 Do not concede a ground just because the airline asserts one, and do not abandon a claim because a strike was involved (an unprotected strike is not a ground). Note the asymmetry on early departures: section 8(b)(1) cross-references only grounds (1) and (2), so a Shabbat-driven early departure still pays.
 
-**The Iron Swords exemption is closed and retroactive, not an open war exemption.** Amendment No. 2 (2025) waived the monetary compensation only for flights whose ticketed date falls in these fixed past windows:
+**The Iron Swords exemption is closed and retroactive, not an open war exemption.** Amendment No. 2 (2025) waived the monetary compensation only for flights that were cancelled (including an international delay of 8+ hours) or moved earlier and whose ticketed date falls in these fixed past windows. It does not remove the money for denied boarding or a downgrade:
 
 | Window | Effect |
 |--------|--------|
@@ -111,15 +118,15 @@ Do not concede a ground just because the airline asserts one, and do not abandon
 | 03.08.2024 to 08.08.2024 | No monetary compensation |
 | 01.10.2024 to 05.10.2024 | No monetary compensation |
 
-There is no sunset to expire and no rolling war exemption. **No 2025 or 2026 flight is covered by these windows**, including flights disrupted by the June 2025 Iran exchange. For a flight outside the windows the airline must fall back on the general extraordinary-circumstances defence, which is a much higher bar. Even inside a window, assistance, the refund, and the alternative-flight choice are still fully owed. The exemption also does not apply to judgments already given before the amendment took effect.
+There is no sunset to expire and no rolling war exemption. **No 2025 or 2026 flight is covered by these windows**, including flights disrupted by the June 2025 Iran exchange. For a flight outside the windows the airline must fall back on the general extraordinary-circumstances defence (section 6(e)(1)), and it has to prove it. **Closed airspace is the airline's strong case.** Where the state closed the airspace on the flight date, as during the war with Iran, the closure is outside the airline's control and [Kol Zchut](https://www.kolzchut.org.il/he/פיצוי_במקרה_של_טיסה_שהתבטלה) says no monetary compensation is owed. Tell the passenger the fixed amount is unlikely, do not lead the letter with it or with exemplary damages, and claim the refund or alternative flight and the assistance instead. Even inside a window, assistance, the refund, and the alternative-flight choice are still fully owed. The exemption also does not apply to judgments already given before the amendment took effect.
 
-**Check for a standing emergency order (Section 9א).** The same amendment added a permanent mechanism: where a declared special situation has been in force more than 14 days, the Minister of Transport may, with Knesset Economy Committee approval, issue an order that reduces accommodation (to no fewer than two nights), changes the alternative-ticket entitlement, shortens the 14-day notice period (to no fewer than 3 days), or negates the monetary compensation entirely. Such an order runs at most 60 days, or 45 days where it negates compensation, and lapses with the emergency declaration. So before applying the default rules to any disruption date, check whether an order was in force for that date rather than assuming the ordinary entitlement.
+**Check for a standing emergency order (Section 9א).** The same amendment added a permanent mechanism: where a declared special situation has been in force more than 14 days, the Minister of Transport may, with Knesset Economy Committee approval, issue an order that reduces accommodation (to no fewer than two nights), changes the alternative-ticket entitlement, shortens the 14-day notice period (to no fewer than 3 days), or negates the monetary compensation for flights that were cancelled or moved earlier. The period it sets is at most 60 days, or 45 days where it negates compensation, but the Minister may extend it while the same conditions are met (section 9א(c)(3)). It ends when the emergency declaration is cancelled or expires. So check whether an order was in force on the disruption date, in Reshumot (the official gazette) and on the Ministry of Transport website. A 2026 district court ruling [reportedly](https://www.bizportal.co.il/takdin/news/article/20041535) noted that no order limiting lodging had ever been issued. Ask an airline that relies on any order to show it.
 
-Separately, while the October 2023 home-front special-situation declaration remains in force, an operator that halted all of its flights to and from Israel must offer an alternative ticket from a different origin or to a different destination, with the passenger's written consent.
+Separately, from the day Amendment No. 2 took effect in 2025 and only while the home-front special-situation declaration of 7 October 2023 is in force (check its status for the relevant date), an operator that halted all of its flights to and from Israel must offer an alternative ticket from a different origin or to a different destination, with the passenger's written consent.
 
 ### Step 6: Draft the demand letter
 
-Write a short, firm Hebrew letter to the airline that states the flight details, the trigger, the exact amount owed with the legal basis (חוק שירותי תעופה), and a statement that the passenger will file a small claims suit if unpaid. Cite the statutory payment deadlines so the demand has teeth: a fare refund is due within 21 days of a written request, and the First Schedule monetary compensation (cancellation, long delay, early departure) is due within 45 days of a written request. If the disruption caused real extra costs (an unplanned hotel night, a missed connection, replacement tickets), note that these consequential losses are claimed in addition to the statutory amount, with receipts. Keep Hebrew natural and direct. Attach the booking, the boarding pass or check-in proof, and any evidence of the disruption (the airline's cancellation or delay notice, an SMS, or a screenshot of the airport board).
+Write a short, firm Hebrew letter to the airline (for a package or charter, also to the tour organizer, מארגן, who carries the same duties) that states the flight details, the trigger, the exact amount owed with the legal basis (חוק שירותי תעופה), and a statement that the passenger will file a small claims suit if unpaid. Cite the statutory payment deadlines so the demand has teeth: a fare refund is due within 21 days of a written request, and the First Schedule monetary compensation (cancellation, long delay, denied boarding, early departure) is due within 45 days of a written request; downgrade money is due within 21 days of the flight. The airline had to provide food and, where needed, a hotel (section 3(a)(1)); if it did not, ask for the cost back with receipts, but do not promise it: the section does not mention repayment and rulings differ. If the airline offered no real alternative and the passenger bought a ticket, claim the price difference separately with receipts: a Tel Aviv small claims court [awarded it](https://terminal.org.il/%D7%AA%D7%A7%D7%A6%D7%99%D7%A8%D7%99-%D7%A4%D7%A1%D7%A7%D7%99-%D7%93%D7%99%D7%9F/) in one case, but it is not certain. Other losses are uncertain. On an international flight, [Kol Zchut](https://www.kolzchut.org.il/he/פיצוי_במקרה_של_טיסה_שהתבטלה) says actual losses such as lost work days may be claimed under the Montreal Convention, within 2 years, not 4. Keep Hebrew natural and direct. Attach the booking, the boarding pass or check-in proof, and any evidence of the disruption (the airline's cancellation or delay notice, an SMS, or a screenshot of the airport board).
 
 ### Step 6.5: Check whether EU261 also applies, and claim in the right order
 
@@ -132,21 +139,25 @@ Israeli law and EU Regulation 261/2004 are separate regimes that OVERLAP, so "th
 | TLV to Paris on El Al | Yes | No |
 | TLV to New York on Delta | Yes | No |
 
-This matters because the thresholds differ sharply. A 4-hour delay on a Paris to TLV flight is worth nothing under the Israeli law (well under the 8-hour cancellation threshold) but 400 EUR under EU261. Telling that passenger "nothing is owed" is wrong.
+This matters because the thresholds differ sharply. A 4-hour delay on a Paris to TLV flight gives no money under the Israeli law but 400 EUR under EU261. Telling that passenger "nothing is owed" is wrong. EU261 counts the delay on ARRIVAL at the final destination, the Israeli law the delay in DEPARTURE. EU bands: 250 EUR up to 1,500 km, 400 EUR to 3,500 km, 600 EUR above, which can be halved for an arrival under 4 hours late.
 
-Two provisions govern the interaction. Section 16 preserves rights under any other law, so merely BEING eligible under EU261 does not extinguish the Israeli claim. Section 20 then says a passenger who has actually RECEIVED a benefit under foreign law loses the Israeli benefit OF THAT SAME TYPE. That is disqualification by benefit type, not a deduction and not a top-up, which makes sequencing irreversible: **work out which regime pays more for this specific disruption and claim that one first.** Claiming the lower regime first can forfeit the higher one. Because it is type-scoped, a passenger paid EU261 money but refused a hotel can still claim the Israeli assistance.
+On a flight INTO the EU on an EU carrier, EU261 excludes a passenger who already received benefits or compensation and assistance outside the EU, one more reason to settle the order first.
+
+The UK has its own version of these rules. It covers a flight departing a UK airport on any airline, a flight arriving in the UK on an EU or UK airline, and a flight arriving in the EU on a UK airline. For a long delay it pays 220 GBP up to 1,500 km, 350 GBP from 1,500 to 3,500 km, and above 3,500 km 260 GBP for arriving 3 to 4 hours late or 520 GBP for more than 4 hours, [unless extraordinary circumstances caused it](https://www.caa.co.uk/air-passengers/travel-problems-and-rights/flight-delays-and-cancellations/delays/). 
+
+Two provisions govern the interaction. Section 16 preserves rights under any other law, so merely BEING eligible under EU261 does not extinguish the Israeli claim. Section 20 then says a passenger who has actually RECEIVED a benefit under foreign law loses the Israeli benefit OF THAT SAME TYPE. So **work out which regime pays more for this specific disruption and claim that one first**: claiming the lower one first can forfeit the higher. A passenger paid EU261 money but refused a hotel can still claim the Israeli assistance.
 
 ### Step 7: Route the escalation
 
 If the airline refuses or ignores the demand, the realistic next step is a small claims suit (תביעה קטנה). Hand the user off to the israeli-small-claims-court skill for drafting and filing.
 
-Set expectations on the regulator honestly: the Aviation Services Law contains no enforcement chapter and designates no regulator to order payment to a passenger. The Civil Aviation Authority handles licensing, airworthiness and safety, not individual compensation claims, so a complaint there will not get the money paid. The Israeli Consumer Council is useful for guidance and pressure, but it also cannot order payment. Do not send the passenger to a regulator instead of to court.
+Set expectations on the regulator honestly: the Aviation Services Law contains no enforcement chapter and designates no regulator to order payment to a passenger. Neither the Civil Aviation Authority nor the Israeli Consumer Council (useful for guidance) can order payment, so do not send the passenger there instead of to court.
 
 Two practical points for the filing:
-- The small claims ceiling is about 39,900 NIS (2026, CPI-updated). A family claim that stacks band amounts plus section 11 exemplary damages plus consequential losses can exceed the ceiling, in which case it must be trimmed or filed in the magistrates court instead.
+- The small claims ceiling is about 39,900 NIS (2026, CPI-updated). It applies to a claim filed by an individual. We found no clear source on whether relatives suing together each get their own ceiling, so tell a family to ask the court office before giving up part of the claim.
 - Suing a foreign airline requires serving its Israeli representative for service of court documents; the Civil Aviation Authority publishes that register, which is the one genuinely useful thing it offers here.
 
-Remind the user that the limitation period is 4 years from the disruption.
+Remind the user that the limitation period is 4 years from the disruption (2 years for a Montreal Convention claim, see Step 6).
 
 ## Examples
 
@@ -156,8 +167,9 @@ User says: "My TLV to Rome flight left 9 hours late. Am I owed anything?"
 Actions:
 1. Scope: TLV departure, the law applies.
 2. Trigger: 9-hour delay is over the 8-hour international threshold, treated as a cancellation.
-3. Distance: TLV to Rome is about 2,280 km great-circle, which is OVER the 2,000 km line, so it falls in the second band (2,450 NIS as of 2026). Rome is the classic trap here: it feels like "nearby Europe" but sits just above the boundary, so measure rather than assume.
-4. Run `python3 scripts/compensation_calc.py --distance-km 2280 --delay-hours 9`.
+3. Distance: TLV to Rome is about 2,280 km great-circle, which is OVER the 2,000 km line, so it falls in the second band (2,450 NIS as of 2026). Measure rather than assume.
+4. Ask how many days ahead the new time was announced, whether an alternative was offered, and which airline: on an EU airline check EU261 first (Step 6.5).
+5. Run `python3 scripts/compensation_calc.py --distance-km 2280 --delay-hours 9`.
 Result: Explain the amount, the assistance the airline owed during the wait, and draft the demand letter.
 
 ### Example 2: Cancelled flight with last-minute notice
@@ -166,22 +178,23 @@ User says: "El Al cancelled our flight to New York 3 days before. Family of four
 Actions:
 1. Scope and trigger: cancellation with under 14 days notice, the law applies.
 2. Distance: TLV to New York is over 4,500 km, so the top band (3,670 NIS as of 2026), per passenger.
-3. Explain the refund-versus-rebooking choice and that each passenger has a separate claim.
-Result: Compute the total, explain the choice, draft a single demand letter listing all four passengers.
+3. Explain the refund-or-alternative choice. Each passenger has a separate claim.
+Result: Compute the total and draft one demand letter listing all four passengers.
 
 ### Example 3: Old disruption, still claimable
 
 User says: "A flight got cancelled on me about 3 years ago, too late to do anything?"
 Actions:
 1. Check the date against the 4-year limitation period.
-2. If within 4 years, proceed to classify and compute as normal.
-Result: Confirm it is still claimable and draft the demand letter.
+2. Check the ticketed date against the closed windows in Step 5. A flight cancelled inside one may carry no money.
+3. If within 4 years and outside the windows, proceed to classify and compute as normal.
+Result: Say whether the claim is still in time and whether an exemption applies, and draft the demand letter if money may be owed.
 
 ## Recommended MCP Servers
 
 | MCP | Why | Source |
 |---|---|---|
-| ben-gurion-flights | Pull real-time and recent Ben Gurion (TLV) arrivals and departures from the Israel Airports Authority feed to evidence that a flight was delayed or cancelled, which strengthens the demand letter and a later small claims filing. | https://www.iaa.gov.il/ |
+| ben-gurion-flights | Ben Gurion arrivals and departures from the Israel Airports Authority feed, as evidence of a delay or cancellation. | https://www.iaa.gov.il/ |
 
 ## Reference Links
 
@@ -204,23 +217,22 @@ Result: Confirm it is still claimable and draft the demand letter.
 
 ## Gotchas
 
-- Do not use EU261 numbers. The single most common error is quoting 250/400/600 EUR or the EU261 3-hour delay threshold for an Israel flight. Israel's law is NIS-denominated (1,530 / 2,450 / 3,670 as of 2026) with an 8-hour international delay threshold. They are different regimes.
-- The amounts change every January. They are CPI-linked and rounded to the nearest 10 NIS. A figure that was right last year may be stale. Always say "as of 2026, confirm the current-year amount."
+- Do not quote EU261 amounts or its 3-hour threshold as the Israeli entitlement (1,530 / 2,450 / 3,670 NIS as of 2026, 8 hours).
+- The amounts change every January. Always say "as of 2026, confirm the current-year amount."
 - Assistance and money are separate. A passenger can be owed food, accommodation, and a refund even when an exemption (or the Iron Swords window) removes the monetary compensation. Do not collapse the two.
-- An accepted alternative can halve the money, but only if it arrived within the window for the distance, and the window depends on WHAT happened. For a cancellation (section 6(b)) it is 2, 3, or 4 hours. For denied boarding (section 5(c)) it is wider: 4, 5, or 6 hours. Outside the window, the full amount stands. Do not apply the 50 percent reduction automatically just because a rebooking happened, and do not use the cancellation window for a bumped passenger.
-- Do not concede an "extraordinary circumstances" exemption on the airline's say-so. Israeli case law reads it narrowly; a routine technical or crewing fault usually does not qualify.
+- An accepted alternative can halve the money, but only if it arrived within the window for the distance, and the window depends on WHAT happened. For a cancellation (section 6(b)) it is 2, 3, or 4 hours. For denied boarding (section 5(c)) it is wider: 4, 5, or 6 hours. Outside the window, the full amount stands. Do not apply the 50 percent reduction automatically just because a rebooking happened, do not use the cancellation window for a bumped passenger, and do not halve an early departure (section 8 has no reduction).
 - Per-passenger, not per-booking. Each passenger on the reservation has their own claim. A family of four is four claims.
 
 ## Troubleshooting
 
 ### Error: "The user is sure it is 600 euros"
 Cause: They are thinking of EU261, not the Israeli law.
-Solution: Explain that for a flight to or from Israel the Israeli Aviation Services Law governs, with NIS amounts, so 600 EUR is not the Israeli figure. But do NOT tell them the regimes are mutually exclusive, because often they are not: EU261 also covers any flight departing an EU airport, and a third-country-to-EU flight on an EU carrier, so many Israel routes sit under both. Run the Step 6.5 test. If both apply, work out which pays more for this disruption and claim that one FIRST, because section 20 disqualifies an Israeli benefit only of the same TYPE already received under foreign law. A passenger paid under EU261 but refused a hotel can still claim the Israeli assistance.
+Solution: 600 EUR is not the Israeli figure, but do NOT say the regimes are mutually exclusive: many Israel routes sit under both. Run the Step 6.5 test before answering.
 
 ### Error: "The airline says it was weather / a technical fault, so nothing is owed"
 Cause: The airline is asserting an extraordinary-circumstances exemption.
-Solution: Assistance is still owed regardless. For the money, the exemption only holds if the cause was genuinely beyond the airline's control AND it did everything possible. A routine technical fault usually does not qualify. Keep the demand and let the airline prove the exemption.
+Solution: Assistance is still owed regardless. For the money, the airline must prove special circumstances outside its control that it could not have prevented even by doing everything it could. Keep the demand and let the airline prove the exemption.
 
 ### Error: "I cannot find the exact flight distance"
 Cause: Borderline distance between two bands.
-Solution: Use a great-circle distance lookup for the origin-to-final-destination pair. For a connecting itinerary use the whole-journey distance. If still borderline, state both possible amounts and note which band applies at the exact distance.
+Solution: Use a great-circle lookup from the origin to the final destination on the ticket, never the sum of the legs (sections 1 and 12). Tel Aviv to Athens via Vienna is about 1,200 km, the first band. If still borderline, state both possible amounts.
